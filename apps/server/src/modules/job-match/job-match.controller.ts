@@ -1,13 +1,12 @@
-import {
-  Request,
-  Response,
-} from 'express';
+import { Response } from 'express';
+
+import { AuthRequest } from '../../common/middlewares/auth.middleware.js';
 
 import { JobMatchService } from './job-match.service.js';
 
 export class JobMatchController {
   static async matchResume(
-    req: Request,
+    req: AuthRequest,
     res: Response,
   ) {
     const {
@@ -19,6 +18,7 @@ export class JobMatchController {
       await JobMatchService.matchResume(
         resumeId,
         jobDescription,
+        req.user!.userId,
       );
 
     return res.status(200).json({

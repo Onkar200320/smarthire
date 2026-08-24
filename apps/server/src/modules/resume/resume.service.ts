@@ -63,6 +63,8 @@ export class ResumeService {
       await ResumeAnalysis.create({
         userId,
 
+        resume: resume._id,
+
         resumeName:
           file.originalname,
 

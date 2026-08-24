@@ -3,6 +3,7 @@ node_modules/
 
 # Environment variables
 .env
+.env.*
 .env.local
 .env.*.local
 
@@ -33,6 +34,7 @@ yarn-error.log*
 # Runtime & Caches
 .cache/
 .turbo/
+.pnpm-store/
 *.pid
 
 # Uploads & Temporary Files

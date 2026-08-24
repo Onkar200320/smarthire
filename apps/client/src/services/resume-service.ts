@@ -26,6 +26,8 @@ export interface ResumeUploadResponse {
   };
 }
 
+export type LatestResumeResponse = ResumeUploadResponse;
+
 export const resumeService = {
   uploadResume: async (file: File) => {
     const formData = new FormData();
@@ -41,8 +43,7 @@ export const resumeService = {
     return data;
   },
   getLatestResume: async () => {
-    const { data } =
-      await api.get('/resume/latest');
+    const { data } = await api.get<LatestResumeResponse>('/resume/latest');
 
     return data;
   },

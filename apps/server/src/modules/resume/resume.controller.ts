@@ -6,6 +6,8 @@ import { AuthRequest } from '../../common/middlewares/auth.middleware.js';
 
 import { ResumeAnalysis } from '../../database/models/resume-analysis.model.js';
 
+import { Resume } from '../../database/models/resume.model.js';
+
 export class ResumeController {
   static async uploadResume(
     req: AuthRequest,
@@ -46,9 +48,26 @@ export class ResumeController {
         })
         .sort({ createdAt: -1 });
 
+    if (!latestAnalysis) {
+      return res.status(200).json({
+        success: true,
+        data: null,
+      });
+    }
+
+    const resume = latestAnalysis.resume
+      ? await Resume.findById(latestAnalysis.resume)
+      : await Resume.findOne({
+        user: req.user!.userId,
+        filePath: latestAnalysis.resumeUrl,
+      });
+
     return res.status(200).json({
       success: true,
-      data: latestAnalysis,
+      data: {
+        resume,
+        analysis: latestAnalysis,
+      },
     });
   }
   static async getResumeHistory(

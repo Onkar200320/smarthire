@@ -312,10 +312,10 @@ export const useAuthStore =
 
         if (response.data) {
           set({
-            resume: {
-              analysis: response.data,
-            } as any,
+            resume: response.data,
           });
+        } else {
+          set({ resume: null });
         }
       } catch (error) {
         console.error(
